@@ -5,16 +5,16 @@
 # mounts. Redeploying is always safe.
 #
 # LAN review deployment: published on the NAS host port below, reachable at
-# http://192.168.1.123:${WDD_PORT}. No reverse-proxy host or public DNS is
-# wired up yet - that is a separate step once the review passes.
+# http://192.168.1.123:3013. No reverse-proxy host or public DNS is wired up
+# yet - that is a separate step once the review passes.
 
 services:
   willis-deluxe-detailing:
-    image: ${WDD_IMAGE:-192.168.1.123:5000/willis-deluxe-detailing:2.0.0}
+    image: ${WDD_IMAGE:-192.168.1.123:5000/willis-deluxe-detailing:2.0.1}
     container_name: willis-deluxe-detailing
     restart: unless-stopped
     ports:
-      - "${WDD_PORT:-3012}:80"
+      - "${WDD_PORT:-3013}:80"
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1/healthz"]
       interval: 30s

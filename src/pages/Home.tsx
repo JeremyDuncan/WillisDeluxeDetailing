@@ -107,7 +107,7 @@ export default function Home() {
 
       {/* ---------------------------- Highlights ---------------------------- */}
       <section className="container-page py-8 lg:py-12">
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {highlights.map((item, i) => (
             <Reveal key={item.title} delay={i * 90}>
               <div className="panel h-full p-7 transition duration-300 hover:border-accent/30 hover:shadow-glow">
@@ -131,7 +131,7 @@ export default function Home() {
           </div>
         </Reveal>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service, i) => (
             <Reveal key={service.slug} delay={i * 90}>
               <article className="group panel h-full overflow-hidden">

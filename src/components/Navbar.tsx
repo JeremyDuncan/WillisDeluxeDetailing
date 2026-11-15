@@ -50,7 +50,7 @@ export default function Navbar() {
           <img
             src={logo}
             alt={`${business.name} logo`}
-            className="h-12 w-auto invert"
+            className="h-12 w-auto invert sm:h-14"
           />
         </Link>
 
