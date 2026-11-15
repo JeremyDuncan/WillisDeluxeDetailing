@@ -20,7 +20,11 @@ export default function Navbar() {
   const location = useLocation();
 
   // Close the mobile drawer whenever the route changes.
-  useEffect(() => setOpen(false), [location.pathname]);
+  useEffect(() => {
+    // Block body deliberately: an implicit-return arrow here would hand
+    // setOpen's return value to React as the effect's cleanup function.
+    setOpen(false);
+  }, [location.pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);

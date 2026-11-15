@@ -10,7 +10,7 @@
 
 services:
   willis-deluxe-detailing:
-    image: ${WDD_IMAGE:-192.168.1.123:5000/willis-deluxe-detailing:2.0.2}
+    image: ${WDD_IMAGE:-192.168.1.123:5000/willis-deluxe-detailing:2.0.3}
     container_name: willis-deluxe-detailing
     restart: unless-stopped
     ports:

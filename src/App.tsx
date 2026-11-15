@@ -11,7 +11,14 @@ import NotFound from "./pages/NotFound";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
-  useEffect(() => window.scrollTo({ top: 0, behavior: "instant" }), [pathname]);
+  useEffect(() => {
+    // Block body is deliberate: some browsers now return a non-undefined
+    // value from window.scrollTo(). An implicit-return arrow here would hand
+    // that value to React as the effect's cleanup function, which crashes on
+    // the next unmount ("TypeError: x is not a function") in any environment
+    // where scrollTo no longer returns undefined.
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname]);
   return null;
 }
 
