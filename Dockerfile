@@ -28,7 +28,11 @@ LABEL org.opencontainers.image.title="Willis Deluxe Detailing" \
       org.opencontainers.image.source="https://github.com/JeremyDuncan/WillisDeluxeDetailing"
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY security-headers.conf /etc/nginx/snippets/security-headers.conf
 COPY --from=build /app/dist /usr/share/nginx/html
+
+# Fail the build rather than ship a container with an invalid nginx config.
+RUN nginx -t
 
 EXPOSE 80
 
